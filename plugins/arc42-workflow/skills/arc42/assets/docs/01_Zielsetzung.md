@@ -1,15 +1,10 @@
 # Zielsetzung
 
-## Vision
+Kurz in wenigen Sätzen: was das Produkt ist, für wen, und welches Problem es löst.
 
-## Ziele
+## Stakeholder
 
-## Zielgruppe
-
-## Ausblick
-
-## Abgrenzung
-
-Was das Produkt nicht ist bzw. bewusst nicht tut.
+| Stakeholder | Rolle / Erwartung |
+|---|---|
 
 ## Offene Fragen

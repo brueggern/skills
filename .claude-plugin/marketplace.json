@@ -12,7 +12,7 @@
     {
       "name": "arc42-workflow",
       "source": "./plugins/arc42-workflow",
-      "description": "Requirements and architecture documentation in German (docs/01–09, arc42-style) with stable IDs, plus a ticket workflow that links tickets to those IDs."
+      "description": "Requirements, bugs and architecture docs in German under docs/ (one file per RB-, QZ-, FA-, ADR-, RISK- entry) with one workflow for ticket and session input; 'bugfix' skips the docs step."
     }
   ]
 }

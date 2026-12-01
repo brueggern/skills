@@ -16,18 +16,20 @@ Both are invoked explicitly only — Claude never loads them on its own.
 
 ## arc42-workflow
 
-One skill, `arc42`, for capturing requirements and documenting architecture in German, and for
+One skill, `arc42`, for capturing requirements and bugs, documenting architecture in German, and
 working through tickets that point at them.
 
-- You describe ideas step by step; Claude files each statement into the right document under
-  `docs/` (`01_Zielsetzung.md` … `09_Risiken.md`) with a stable ID (`FA-001`, `QA-001`,
-  `ADR-001`, `R-001`, …), only records what you said, and asks when something is unclear.
-- If a project has no `docs/` yet, it scaffolds the documents from `assets/docs/`.
-- Tickets (Linear, YouTrack, …) reference those IDs. Naming just a ticket ID starts the
-  read → clarify → implement flow, with one short branch per ticket.
+- A requirement or bug comes in through a ticket or straight in the session; both go through the
+  same steps: take in → clarify → document → implement → close. Call it with `bugfix`
+  (`/arc42-workflow:arc42 bugfix NIC-21`) to skip the docs step for a simple bug.
+- Under `docs/`, Zielsetzung, Architektur, Design and Glossar are single documents; Randbedingungen
+  (`RB-`), Qualitätsziele (`QZ-`, ISO 25010), funktionale Anforderungen (`FA-`), ADRs (`ADR-`) and
+  Risiken (`RISK-`) are one file per entry with a stable ID, e.g. `02_Randbedingungen/RB-001-backend-in-go.md`.
+- Claude only records what you said, asks when something is unclear, and scaffolds `docs/` from the
+  skill's templates if a project has none yet.
 
-Claude loads it on its own whenever requirements, `docs/` or tickets come up; you can also call
-it as `/arc42-workflow:arc42`. The ticket system, team/project and status names live in each
+Claude loads it on its own whenever requirements, bugs, `docs/` or tickets come up; you can also
+call it as `/arc42-workflow:arc42`. The ticket system, team/project and status names live in each
 project's `CLAUDE.md`, not in the skill.
 
 ## Install
