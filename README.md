@@ -20,8 +20,8 @@ One skill, `arc42`, for capturing requirements and bugs, documenting architectur
 working through tickets that point at them.
 
 - A requirement or bug comes in through a ticket or straight in the session; both go through the
-  same steps: take in → clarify → document → implement → close. Call it with `bugfix`
-  (`/arc42-workflow:arc42 bugfix NIC-21`) to skip the docs step for a simple bug.
+  same steps: take in → clarify → document → implement → close. Call it with `ohne-doku`
+  (`/arc42-workflow:arc42 ohne-doku NIC-21`) to skip the docs step for a bug or small change.
 - Under `docs/`, Zielsetzung, Architektur, Design and Glossar are single documents; Randbedingungen
   (`RB-`), Qualitätsziele (`QZ-`, ISO 25010), funktionale Anforderungen (`FA-`), ADRs (`ADR-`) and
   Risiken (`RISK-`) are one file per entry with a stable ID, e.g. `02_Randbedingungen/RB-001-backend-in-go.md`.

@@ -1,7 +1,7 @@
 ---
 name: arc42
-description: Ablauf für Anforderungen, Bugs und Architekturdokumentation unter docs/ (Zielsetzung, Randbedingungen RB-, Qualitätsziele QZ-, funktionale Anforderungen FA-, ADR-, Architektur, Glossar, Risiken RISK-) und für das Arbeiten mit Tickets. Verwenden, sobald der Benutzer Ideen, Anforderungen, Bugs, Randbedingungen, Qualitätsziele, Technologie- oder Architekturentscheide, Fachbegriffe oder Risiken schildert, wenn Dokumente unter docs/ gelesen oder geändert werden, wenn ein Ticket erstellt werden soll oder wenn der Benutzer nur eine Ticket-ID nennt (z. B. „NIC-21“) – auch wenn er den Skill nicht ausdrücklich erwähnt. Mit dem Argument „bugfix“ wird die Dokumentation übersprungen.
-argument-hint: "[bugfix] [Ticket-ID oder Beschreibung]"
+description: Ablauf für Anforderungen, Bugs und Architekturdokumentation unter docs/ (Zielsetzung, Randbedingungen RB-, Qualitätsziele QZ-, funktionale Anforderungen FA-, ADR-, Architektur, Glossar, Risiken RISK-) und für das Arbeiten mit Tickets. Verwenden, sobald der Benutzer Ideen, Anforderungen, Bugs, Randbedingungen, Qualitätsziele, Technologie- oder Architekturentscheide, Fachbegriffe oder Risiken schildert, wenn Dokumente unter docs/ gelesen oder geändert werden, wenn ein Ticket erstellt werden soll oder wenn der Benutzer nur eine Ticket-ID nennt (z. B. „NIC-21“) – auch wenn er den Skill nicht ausdrücklich erwähnt. Mit dem Argument „ohne-doku“ wird die Dokumentation übersprungen (für Bugs und kleine Anpassungen).
+argument-hint: "[ohne-doku] [Ticket-ID oder Beschreibung]"
 ---
 
 # Anforderungen, Architektur und Tickets
@@ -55,10 +55,11 @@ in der Session geschildert wird. Jedes Ticket wird in einer eigenen Session umge
 
 Die Reihenfolge ist wichtig: Wer vor der Klärung loslegt, baut oft das Falsche.
 
-**Bugfix ohne Doku:** Ruft der Benutzer den Skill mit `bugfix` auf (z. B.
-`/arc42-workflow:arc42 bugfix NIC-21`) oder sagt er, es sei ein einfacher Bug ohne Doku, wird
-Schritt 3 übersprungen und Schritt 2 fällt knapp aus. Ändert sich dabei doch eine Anforderung
-oder ein Entscheid, das kurz erwähnen und in `docs/` nachführen. Wirkt ein Bug einfach, darf
+**Ohne Doku:** Für Bugs und kleine Anpassungen, die keine Anforderung und keinen Entscheid
+ändern. Ruft der Benutzer den Skill mit `ohne-doku` auf (z. B.
+`/arc42-workflow:arc42 ohne-doku NIC-21`) oder sagt er „ohne Doku“, wird Schritt 3
+übersprungen und Schritt 2 fällt knapp aus. Ändert sich dabei doch eine Anforderung oder ein
+Entscheid, das kurz erwähnen und in `docs/` nachführen. Wirkt eine Änderung klein genug, darf
 Claude die Abkürzung vorschlagen; entscheiden tut der Benutzer.
 
 Details zu Tickets (erstellen, Status, Branch-Namen, Commits) stehen in `references/tickets.md`
