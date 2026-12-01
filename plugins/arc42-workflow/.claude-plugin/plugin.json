@@ -1,0 +1,18 @@
+{
+  "name": "arc42-workflow",
+  "description": "Requirements, bugs and architecture docs in German under docs/ (one file per RB-, QZ-, FA-, ADR-, RISK- entry) with one workflow for ticket and session input; 'quick-flow' skips the docs step for bugs and small changes.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Nicolas Brügger"
+  },
+  "repository": "https://github.com/brueggern/skills",
+  "license": "MIT",
+  "keywords": [
+    "requirements",
+    "architecture",
+    "arc42",
+    "adr",
+    "tickets",
+    "documentation"
+  ]
+}

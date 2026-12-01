@@ -8,6 +8,11 @@
       "name": "spec-workflow",
       "source": "./plugins/spec-workflow",
       "description": "Spec-driven feature workflow: /spec-new interviews you and writes the specification, /spec-plan turns it into an implementation plan."
+    },
+    {
+      "name": "arc42-workflow",
+      "source": "./plugins/arc42-workflow",
+      "description": "Requirements, bugs and architecture docs in German under docs/ (one file per RB-, QZ-, FA-, ADR-, RISK- entry) with one workflow for ticket and session input; 'quick-flow' skips the docs step for bugs and small changes."
     }
   ]
 }
