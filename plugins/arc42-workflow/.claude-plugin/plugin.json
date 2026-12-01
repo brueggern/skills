@@ -1,0 +1,11 @@
+{
+  "name": "arc42-workflow",
+  "description": "Requirements and architecture documentation in German (docs/01–09, arc42-style) with stable IDs, plus a ticket workflow that links tickets to those IDs.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Nicolas Brügger"
+  },
+  "repository": "https://github.com/brueggern/skills",
+  "license": "MIT",
+  "keywords": ["requirements", "architecture", "arc42", "adr", "tickets", "documentation"]
+}

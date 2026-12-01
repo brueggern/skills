@@ -8,6 +8,11 @@
       "name": "spec-workflow",
       "source": "./plugins/spec-workflow",
       "description": "Spec-driven feature workflow: /spec-new interviews you and writes the specification, /spec-plan turns it into an implementation plan."
+    },
+    {
+      "name": "arc42-workflow",
+      "source": "./plugins/arc42-workflow",
+      "description": "Requirements and architecture documentation in German (docs/01–09, arc42-style) with stable IDs, plus a ticket workflow that links tickets to those IDs."
     }
   ]
 }
