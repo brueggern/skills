@@ -2,26 +2,21 @@
 
 Personal skills, published as a plugin marketplace.
 
-## spec-workflow
-
-Two skills that split feature work into "decide what to build" and "decide how to build it",
-each in its own session.
-
-| Command | What it does |
-| --- | --- |
-| `/spec-new <feature name>` | Interviews you — scope, behaviour, data and interfaces, edge cases, errors, non-goals — then writes a specification to `docs/specs/NNN-<slug>.md` (or wherever the project keeps its specs). WHAT and WHY only, always in English, ending in acceptance criteria with an end-to-end verification step. |
-| `/spec-plan <number, slug or path>` | Reads that specification, reads the code it touches, and produces an implementation plan for it. |
-
-Both are invoked explicitly only — Claude never loads them on its own.
-
 ## arc42-workflow
 
-One skill, `arc42`, for capturing requirements and bugs, documenting architecture in German, and
-working through tickets that point at them.
+Four skills for capturing requirements and bugs, documenting architecture in German, writing
+English specs per functional area, and working through tickets that point at them.
+
+### `arc42`
 
 - A requirement or bug comes in through a ticket or straight in the session; both go through the
-  same steps: take in → clarify → document → implement → close. Call it with `quick-flow`
-  (`/arc42-workflow:arc42 quick-flow NIC-21`) to skip the docs step for a bug or small change.
+  same steps: take in → clarify → document → implement → close.
+- Claude proposes one of three levels and names the next command; you decide:
+  - **Quick-flow** for bugs and small changes that touch no requirement or decision. Skips the
+    docs step (`/arc42-workflow:arc42 quick-flow NIC-21`).
+  - **Normal** when the acceptance criteria fit comfortably into the ticket.
+  - **Spec** for several roles or states, non-obvious edge cases, a new data model or a new
+    interface. The ticket then links the spec section and names the new acceptance criteria.
 - Under `docs/`, Zielsetzung, Architektur, Design and Glossar are single documents; Randbedingungen
   (`RB-`), Qualitätsziele (`QZ-`, ISO 25010), funktionale Anforderungen (`FA-`), ADRs (`ADR-`) and
   Risiken (`RISK-`) are one file per entry with a stable ID, e.g. `02_Randbedingungen/RB-001-backend-in-go.md`.
@@ -29,8 +24,25 @@ working through tickets that point at them.
   skill's templates if a project has none yet.
 
 Claude loads it on its own whenever requirements, bugs, `docs/` or tickets come up; you can also
-call it as `/arc42-workflow:arc42`. The ticket system, team/project and status names live in each
-project's `CLAUDE.md`, not in the skill.
+call it as `/arc42-workflow:arc42`. It holds the shared rules (language, IDs, glossary) the spec
+skills refer to. The ticket system, team/project and status names live in each project's
+`CLAUDE.md`, not in the skill.
+
+### Specs: `spec`, `spec-clarify`, `spec-plan`
+
+One living spec per functional area in `docs/specs/<area>.md` (e.g. `job-postings.md`), in English
+using the glossary's terms. A larger feature ticket changes the spec of its area; the git diff and
+a line under "Changes" show what the ticket changed. The FA entries stay the short, prioritised
+overview; the spec describes behaviour in detail and refers to their IDs. Acceptance criteria have
+stable IDs per spec (`AC-1`, `AC-2`, …).
+
+| Command | What it does |
+| --- | --- |
+| `/spec <ticket or area>` | Reads the ticket, `docs/` and the code, asks a few core questions, then creates or extends the spec and updates `docs/` (FA, glossary) with a change note. |
+| `/spec-clarify <ticket, area or path>` | Checks coverage topic by topic and against FA, QZ, RB, ADR and the glossary, asks at most five questions per round with a recommended answer, and writes each answer straight into the spec. For a ticket it focuses on what the ticket changed. |
+| `/spec-plan <ticket, area or path>` | In a fresh session: plans only the ticket's new or changed acceptance criteria against the current code. |
+
+These three are invoked explicitly only — Claude never loads them on its own.
 
 ## Install
 
@@ -38,7 +50,6 @@ Globally, for your own machine:
 
 ```
 /plugin marketplace add brueggern/skills
-/plugin install spec-workflow@skills
 /plugin install arc42-workflow@skills
 ```
 
@@ -89,9 +100,9 @@ this repo:
 
 ```sh
 git clone git@github.com:brueggern/skills.git ~/.agents/skills
-ln -s ../../.agents/skills/plugins/spec-workflow/skills/spec-new  ~/.claude/skills/spec-new
-ln -s ../../.agents/skills/plugins/spec-workflow/skills/spec-plan ~/.claude/skills/spec-plan
-ln -s ../../.agents/skills/plugins/arc42-workflow/skills/arc42    ~/.claude/skills/arc42
+for s in arc42 spec spec-clarify spec-plan; do
+  ln -s ../../.agents/skills/plugins/arc42-workflow/skills/$s ~/.claude/skills/$s
+done
 ```
 
 Do one or the other, not both — symlinking *and* installing the plugin registers each command

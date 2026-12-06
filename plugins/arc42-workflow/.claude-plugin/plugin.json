@@ -1,7 +1,7 @@
 {
   "name": "arc42-workflow",
-  "description": "Requirements, bugs and architecture docs in German under docs/ (one file per RB-, QZ-, FA-, ADR-, RISK- entry) with one workflow for ticket and session input; 'quick-flow' skips the docs step for bugs and small changes.",
-  "version": "0.1.0",
+  "description": "Requirements, bugs and architecture docs in German under docs/ (one file per RB-, QZ-, FA-, ADR-, RISK- entry), one workflow for ticket and session input with three levels (quick-flow, normal, spec), and English specs per functional area: /spec writes or extends one, /spec-clarify checks it in depth, /spec-plan plans a ticket's changes.",
+  "version": "0.2.0",
   "author": {
     "name": "Nicolas Brügger"
   },
@@ -13,6 +13,7 @@
     "arc42",
     "adr",
     "tickets",
-    "documentation"
+    "documentation",
+    "spec"
   ]
 }

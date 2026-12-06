@@ -1,6 +1,6 @@
 ---
 name: arc42
-description: Ablauf für Anforderungen, Bugs und Architekturdokumentation unter docs/ (Zielsetzung, Randbedingungen RB-, Qualitätsziele QZ-, funktionale Anforderungen FA-, ADR-, Architektur, Glossar, Risiken RISK-) und für das Arbeiten mit Tickets. Verwenden, sobald der Benutzer Ideen, Anforderungen, Bugs, Randbedingungen, Qualitätsziele, Technologie- oder Architekturentscheide, Fachbegriffe oder Risiken schildert, wenn Dokumente unter docs/ gelesen oder geändert werden, wenn ein Ticket erstellt werden soll oder wenn der Benutzer nur eine Ticket-ID nennt (z. B. „NIC-21“) – auch wenn er den Skill nicht ausdrücklich erwähnt. Mit dem Argument „quick-flow“ wird die Dokumentation übersprungen (für Bugs und kleine Anpassungen).
+description: Ablauf für Anforderungen, Bugs und Architekturdokumentation unter docs/ (Zielsetzung, Randbedingungen RB-, Qualitätsziele QZ-, funktionale Anforderungen FA-, ADR-, Architektur, Glossar, Risiken RISK-, Specs unter docs/specs/) und für das Arbeiten mit Tickets. Verwenden, sobald der Benutzer Ideen, Anforderungen, Bugs, Randbedingungen, Qualitätsziele, Technologie- oder Architekturentscheide, Fachbegriffe oder Risiken schildert, wenn Dokumente unter docs/ gelesen oder geändert werden, wenn ein Ticket erstellt werden soll oder wenn der Benutzer nur eine Ticket-ID nennt (z. B. „NIC-21“) – auch wenn er den Skill nicht ausdrücklich erwähnt. Mit dem Argument „quick-flow“ wird die Dokumentation übersprungen (für Bugs und kleine Anpassungen).
 argument-hint: "[quick-flow] [Ticket-ID oder Beschreibung]"
 ---
 
@@ -15,8 +15,9 @@ steht in der `CLAUDE.md` des Projekts und hat Vorrang vor diesem Skill.
 
 ## Grundsätze
 
-- **Sprache:** Gesprochen und dokumentiert wird auf Deutsch. Code, Bezeichner, Datenbankschema,
-  API, Commit-Messages und Code-Kommentare sind auf Englisch.
+- **Sprache:** Gesprochen und dokumentiert wird auf Deutsch. Specs (`docs/specs/`), Code,
+  Bezeichner, Datenbankschema, API, Commit-Messages und Code-Kommentare sind auf Englisch und
+  verwenden die englischen Begriffe aus dem Glossar.
 - **Schreibweise:** Umlaute ä, ö, ü verwenden (nicht ae, oe, ue). Kein Eszett, immer „ss“.
 - **Nur dokumentieren, was der Benutzer gesagt hat.** Eigene Ideen klar als *Vorschlag*
   kennzeichnen und erst nach Bestätigung übernehmen. Die Doku soll die Entscheide des Benutzers
@@ -40,9 +41,10 @@ in der Session geschildert wird. Jedes Ticket wird in einer eigenen Session umge
    - *Direkt in der Session:* die betroffenen Stellen in `docs/` und im Code lesen. Prüfen, ob es
      schon ein Ticket dazu gibt. Ist ein Ticket-System konfiguriert und soll umgesetzt werden,
      kurz fragen, ob ein Ticket angelegt werden soll.
-2. **Klären.** Umfang und offene Punkte mit dem Benutzer klären: Claude macht kurze Vorschläge,
-   der Benutzer entscheidet und gibt die Abnahmekriterien vor. Abnahmekriterien kommen ins
-   Ticket (falls vorhanden), Entscheide in `docs/`.
+2. **Klären.** Zuerst die Stufe wählen (siehe unten). Dann Umfang und offene Punkte mit dem
+   Benutzer klären: Claude macht kurze Vorschläge, der Benutzer entscheidet und gibt die
+   Abnahmekriterien vor. Abnahmekriterien kommen ins Ticket (falls vorhanden), Entscheide in
+   `docs/`.
 3. **Dokumentieren** (siehe „Eine Aussage erfassen“). Danach committen und pushen.
    Schildert der Benutzer nur Ideen und will noch nichts umsetzen, endet der Ablauf hier.
 4. **Umsetzen.** Erst jetzt das Ticket auf *In Progress* setzen und auf einem eigenen Branch
@@ -55,12 +57,22 @@ in der Session geschildert wird. Jedes Ticket wird in einer eigenen Session umge
 
 Die Reihenfolge ist wichtig: Wer vor der Klärung loslegt, baut oft das Falsche.
 
-**Quick-Flow:** Für Bugs und kleine Anpassungen, die keine Anforderung und keinen Entscheid
-ändern. Ruft der Benutzer den Skill mit `quick-flow` auf (z. B.
-`/arc42-workflow:arc42 quick-flow NIC-21`) oder sagt er „Quick-Flow“ bzw. „ohne Doku“, wird Schritt 3
-übersprungen und Schritt 2 fällt knapp aus. Ändert sich dabei doch eine Anforderung oder ein
-Entscheid, das kurz erwähnen und in `docs/` nachführen. Wirkt eine Änderung klein genug, darf
-Claude die Abkürzung vorschlagen; entscheiden tut der Benutzer.
+### Stufen
+
+Claude schlägt in Schritt 2 eine Stufe vor und nennt den nächsten Befehl; der Benutzer entscheidet.
+
+- **Quick-Flow:** Bugs und kleine Anpassungen, die keine Anforderung und keinen Entscheid ändern.
+  Schritt 3 entfällt, Schritt 2 fällt knapp aus, eine Spec wird nicht angefasst. Ruft der
+  Benutzer den Skill mit `quick-flow` auf (z. B. `/arc42-workflow:arc42 quick-flow NIC-21`) oder
+  sagt er „Quick-Flow“ bzw. „ohne Doku“, gilt diese Stufe. Ändert sich doch eine Anforderung
+  oder ein Entscheid, das kurz erwähnen und in `docs/` nachführen.
+- **Normal:** Die Abnahmekriterien passen bequem ins Ticket (eine Handvoll, offensichtliche
+  Randfälle). Ablauf wie oben, ohne Spec.
+- **Spec:** Mehrere Rollen oder Zustände, nicht offensichtliche Randfälle, neues Datenmodell
+  oder neue Schnittstelle. Schritte 2 und 3 übernehmen `/spec <Ticket>` und danach
+  `/spec-clarify <Ticket>`; in einer neuen Session plant `/spec-plan <Ticket>` die Umsetzung,
+  dann geht es mit Schritt 4 weiter. Das Ticket verlinkt den Abschnitt der Spec und nennt die
+  neuen oder geänderten Abnahmekriterien (AC-IDs).
 
 Details zu Tickets (erstellen, Status, Branch-Namen, Commits) stehen in `references/tickets.md`
 in diesem Skill-Verzeichnis. Lesen, sobald ein Ticket im Spiel ist.
@@ -78,6 +90,7 @@ in diesem Skill-Verzeichnis. Lesen, sobald ein Ticket im Spiel ist.
 | `07_Design.md` | Logo, Schrift, Farben. Optional, nur bei Projekten mit Oberfläche | Dokument | – |
 | `08_Glossar.md` | Fachbegriffe Deutsch ↔ Englisch (Code) | Dokument | – |
 | `09_Risiken/` | Projekt- und technische Risiken | Datei pro Eintrag | `RISK-` |
+| `specs/` | Spec pro Funktionsbereich, auf Englisch (Skills `spec`, `spec-clarify`, `spec-plan`) | Datei pro Funktionsbereich | – |
 
 Die Nummern sind fest, auch wenn ein optionales Dokument fehlt.
 
@@ -146,7 +159,8 @@ Interaktionsfähigkeit (Benutzbarkeit), Zuverlässigkeit, Sicherheit, Wartbarkei
 
 **Funktionale Anforderung** (`assets/vorlagen/FA.md`): Titel, Funktionsbereich, Priorität, Bezug,
 Anforderung als „Der Benutzer kann …“, Offene Fragen. Der Funktionsbereich ersetzt die frühere
-Gruppierung unter Überschriften.
+Gruppierung unter Überschriften. Die FA bleibt kurz; gibt es eine Spec des Funktionsbereichs,
+beschreibt diese das Verhalten im Detail und verweist auf die FA-ID.
 
 **ADR** (`assets/vorlagen/ADR.md`): die gewohnte ADR-Struktur mit Status und Datum, dann die
 Abschnitte Kontext, Entscheid, Alternativen, Konsequenzen. Status: Vorgeschlagen | Akzeptiert |

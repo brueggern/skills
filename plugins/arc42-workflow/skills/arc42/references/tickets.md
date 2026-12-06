@@ -12,6 +12,8 @@ sie in der `CLAUDE.md` zu ergänzen.
 - Dem Projekt zuordnen, im Text auf die IDs aus `docs/` verweisen.
 - Titel kurz und als Tätigkeit formuliert, z. B. „Aufnahme starten und stoppen“.
 - Priorität aus der Anforderung: Muss → High, Soll → Medium, Kann → Low.
+- Mit Spec (Stufe „Spec“): statt ausgeschriebener Abnahmekriterien den Abschnitt in
+  `docs/specs/<area>.md` verlinken und die neuen oder geänderten AC-IDs nennen.
 
 ## Status
 
@@ -34,4 +36,4 @@ Verworfene Tickets auf *Canceled*, doppelte auf *Duplicate* setzen statt lösche
 ## Abschliessen
 
 Nach Push bzw. Pull Request das Ticket auf *In Review* setzen und den Link zum Branch oder PR
-im Ticket ergänzen. Abnahmekriterien aus der Klärung stehen im Ticket, Entscheide in `docs/`.
+im Ticket ergänzen. Abnahmekriterien aus der Klärung stehen im Ticket bzw. in der Spec, Entscheide in `docs/`.
