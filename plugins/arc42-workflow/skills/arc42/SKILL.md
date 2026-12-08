@@ -13,6 +13,13 @@ und dann umgesetzt. So bleibt nachvollziehbar, woher jede Anforderung und jeder 
 Projektspezifisches (Ticket-System, Team, Projekt, Statusnamen, Branch-Ausnahmen, Deployment)
 steht in der `CLAUDE.md` des Projekts und hat Vorrang vor diesem Skill.
 
+**Zuerst prüfen: Plan-Modus.** Geht es darum, ein Ticket zu bearbeiten oder zu erstellen oder
+etwas umzusetzen, und ist es kein Quick-Flow, dann ist der allererste Schritt, noch vor jedem
+Lesen, der Aufruf von EnterPlanMode (ist das Werkzeug nur als „deferred“ gelistet, zuerst mit
+ToolSearch `select:EnterPlanMode` laden). Gibt es das Werkzeug nicht, gilt dasselbe ohne
+Plan-Modus: nichts ändern, den Plan im Chat zeigen und auf die Freigabe warten. Ausnahmen und
+was im Plan steht: Abschnitt „Plan-Modus“.
+
 ## Grundsätze
 
 - **Sprache:** Gesprochen und dokumentiert wird auf Deutsch. Specs (`docs/specs/`), Code,
@@ -35,7 +42,7 @@ steht in der `CLAUDE.md` des Projekts und hat Vorrang vor diesem Skill.
 Derselbe Ablauf gilt, ob eine Anforderung oder ein Bug über ein Ticket hereinkommt oder direkt
 in der Session geschildert wird. Jedes Ticket wird in einer eigenen Session umgesetzt.
 
-1. **Aufnehmen.**
+1. **Aufnehmen.** Bei Tickets und Umsetzungen im Plan-Modus (siehe unten).
    - *Über Ticket* (der Benutzer nennt eine Ticket-ID): Ticket samt Kommentaren lesen, dazu die
      referenzierten Stellen in `docs/` und den betroffenen Code.
    - *Direkt in der Session:* die betroffenen Stellen in `docs/` und im Code lesen. Prüfen, ob es
@@ -73,6 +80,27 @@ Claude schlägt in Schritt 2 eine Stufe vor und nennt den nächsten Befehl; der 
   `/spec-clarify <Ticket>`; in einer neuen Session plant `/spec-plan <Ticket>` die Umsetzung,
   dann geht es mit Schritt 4 weiter. Das Ticket verlinkt den Abschnitt der Spec und nennt die
   neuen oder geänderten Abnahmekriterien (AC-IDs).
+
+### Plan-Modus
+
+Wird ein Ticket bearbeitet oder erstellt oder soll etwas umgesetzt werden, ruft Claude **als
+Erstes, noch vor dem Lesen, EnterPlanMode** auf (ausser der Plan-Modus ist schon aktiv). Der
+Grund: Erst klären, dann ändern. Der Benutzer sieht den ganzen Plan, bevor etwas geschrieben,
+committet oder im Ticket-System angelegt wird. Dasselbe
+gilt für `/spec` und `/spec-plan`. Ausgenommen sind Quick-Flow und das reine Erfassen von Ideen in
+`docs/`, weil dort laufend geschrieben und committet wird.
+
+Im Plan-Modus ändert Claude nichts: kein Schreiben in `docs/`, keine Commits, keine Änderung am
+Ticket. Aufnehmen und Klären (Schritte 1 und 2) finden hier statt. Der Plan enthält die gewählte
+Stufe, die Abnahmekriterien, die geplanten Einträge in `docs/` mit IDs, beim Erstellen den
+Ticket-Text (Titel, Beschreibung, Priorität) und die Umsetzungsschritte mit Tests. Ergibt die
+Klärung die Stufe „Spec“, endet der Plan mit der Empfehlung `/spec <Ticket>`, statt die
+Umsetzung zu planen.
+
+Den Plan mit ExitPlanMode vorlegen. Seine letzte Zeile lautet: „Bei der Freigabe kannst du in
+den Auto-Modus wechseln.“ Claude kann den Modus nicht selbst wechseln; das bietet der
+Freigabe-Dialog an. Nach der Freigabe folgen Schritt 3 (Doku, Abnahmekriterien ins Ticket bzw.
+Ticket anlegen) und die Schritte 4 bis 6.
 
 Details zu Tickets (erstellen, Status, Branch-Namen, Commits) stehen in `references/tickets.md`
 in diesem Skill-Verzeichnis. Lesen, sobald ein Ticket im Spiel ist.

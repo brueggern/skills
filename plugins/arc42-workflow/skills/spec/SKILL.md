@@ -7,6 +7,13 @@ argument-hint: <Ticket-ID oder Funktionsbereich>
 
 Spec anlegen oder erweitern für: $ARGUMENTS
 
+**Als Erstes, vor dem Lesen: EnterPlanMode aufrufen** (ausser der Plan-Modus ist schon aktiv).
+Lesen und Kernfragen (Schritte 1 und 2) geschehen im Plan-Modus, ohne Änderungen. Der Plan zeigt
+die geplante Änderung: Datei der Spec, betroffene Abschnitte, neue oder geänderte
+Abnahmekriterien mit AC-IDs, Änderungen in `docs/` und am Ticket. Vorlegen mit ExitPlanMode,
+letzte Zeile wie im arc42-Skill unter „Plan-Modus“. Erst nach der Freigabe schreiben (Schritte 3
+und 4).
+
 Sprache, Schreibweise, IDs, Glossar und die Regeln für `docs/` stehen im Skill `arc42`
 (`../arc42/SKILL.md` relativ zu diesem Skill-Verzeichnis). Ist er noch nicht geladen, zuerst
 lesen. Hier steht nur, was für Specs dazukommt.
