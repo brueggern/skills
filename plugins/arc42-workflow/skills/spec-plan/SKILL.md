@@ -37,5 +37,6 @@ Der Plan nennt die zu ändernden oder neuen Dateien, die wiederverwendeten Funkt
 dazu die AC-ID; was bewusst nicht geplant wird, steht ausdrücklich da. Am Schluss der
 End-to-End-Prüfschritt aus der Spec.
 
-Nach der Freigabe geht es mit Schritt 4 im arc42-Ablauf weiter (Ticket auf *In Progress*,
-eigener Branch, Tests, Pull Request).
+Den Plan mit ExitPlanMode vorlegen; seine letzte Zeile lautet: „Bei der Freigabe kannst du in
+den Auto-Modus wechseln.“ Nach der Freigabe geht es mit Schritt 4 im arc42-Ablauf weiter
+(Ticket auf *In Progress*, eigener Branch, Tests, Pull Request).

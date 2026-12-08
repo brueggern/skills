@@ -22,6 +22,10 @@ English specs per functional area, and working through tickets that point at the
   Risiken (`RISK-`) are one file per entry with a stable ID, e.g. `02_Randbedingungen/RB-001-backend-in-go.md`.
 - Claude only records what you said, asks when something is unclear, and scaffolds `docs/` from the
   skill's templates if a project has none yet.
+- Working on or creating a ticket, implementing something, `/spec` and `/spec-plan` start in plan
+  mode: Claude reads and clarifies without changing anything, then presents a plan. When you approve
+  it, the approval dialog lets you switch to auto mode. Quick-flow and capturing ideas in `docs/` run
+  without plan mode.
 
 Claude loads it on its own whenever requirements, bugs, `docs/` or tickets come up; you can also
 call it as `/arc42-workflow:arc42`. It holds the shared rules (language, IDs, glossary) the spec
