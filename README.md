@@ -44,6 +44,16 @@ stable IDs per spec (`AC-1`, `AC-2`, …).
 
 These three are invoked explicitly only — Claude never loads them on its own.
 
+### In practice
+
+Name the ticket (e.g. `NIC-42`) and Claude proposes a level:
+
+- **Quick-flow** — a date shows in the wrong format: fix, PR, done. Docs and specs stay untouched.
+- **Normal** — filter job postings by region: one new FA in `docs/`, a few acceptance criteria in
+  the ticket, then implement.
+- **Spec** — applications with statuses that applicants and employers see differently:
+  `/spec NIC-42` → `/spec-clarify NIC-42` → new session: `/spec-plan NIC-42` → implement.
+
 ## Install
 
 Globally, for your own machine:
