@@ -58,6 +58,21 @@ Name the ticket (e.g. `NIC-42`) and Claude proposes a level:
 - **Spec** — applications with statuses that applicants and employers see differently:
   `/spec NIC-42` → `/spec-clarify NIC-42` → new session: `/spec-plan NIC-42` → implement.
 
+### Docs website
+
+`docs/` including the specs can be published as a small wiki: navigation in the order of the
+numbered sections, an overview page as table of contents, search and Mermaid diagrams. When
+`docs/` is first created, Claude asks once whether you want it; it copies `docs-site/` and the
+workflow `.github/workflows/docs-site.yml` into the project.
+
+On every push to `main` that touches `docs/`, the workflow builds the site with
+[Zensical](https://zensical.org) and deploys it over SSH to `~/apps/<repo>-docs` on the VPS:
+an nginx container with basic auth behind Traefik. Navigation and overview are generated from
+the folders and the first heading of each file at build time, so nothing needs to be maintained
+by hand. It needs the secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_SSH_KNOWN_HOSTS`,
+`DOCS_USER`, `DOCS_PASSWORD` and the variable `DOCS_HOST` (the domain); without them it only
+builds. Details in `plugins/arc42-workflow/skills/arc42/references/website.md`.
+
 ## Install
 
 Globally, for your own machine:
