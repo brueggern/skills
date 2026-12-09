@@ -131,6 +131,12 @@ nach `docs/` im Projekt kopieren. `07_Design.md` nur anlegen, wenn das Projekt e
 hat (im Zweifel fragen). Die Ordner entstehen mit dem ersten Eintrag. Bestehendes nie
 überschreiben.
 
+**Doku-Website:** `docs/` samt Specs kann als Website mit Navigation und Basic Auth auf den VPS
+ausgerollt werden. Beim ersten Anlegen von `docs/` einmal fragen, ob das gewünscht ist,
+und sonst nur auf Wunsch einrichten. Anleitung in `references/website.md` in diesem
+Skill-Verzeichnis. Die Navigation entsteht beim Bauen aus den Ordnern, neue Einträge
+brauchen dafür nichts.
+
 ## Eine Aussage erfassen
 
 1. **Zuordnen:** Passenden Ort wählen. Vorher die bestehenden Einträge lesen (bei Ordnern
